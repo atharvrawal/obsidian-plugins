@@ -1,0 +1,9 @@
+{
+  "id": "notion-style-toggles",
+  "name": "Notion-style Toggles",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Notion-style toggle lists: write `+ ` to make a toggle, click the triangle to open or close it.",
+  "author": "atharv",
+  "isDesktopOnly": false
+}

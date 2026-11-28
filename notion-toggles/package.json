@@ -1,0 +1,21 @@
+{
+  "name": "obsidian-notion-toggles",
+  "version": "1.0.0",
+  "description": "Notion-style toggle lists for Obsidian",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && node esbuild.config.mjs",
+    "install-plugin": "npm run build && node install.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.13",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.14.4",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,92 @@
+/* Notion-style toggles: a solid triangle in place of the bullet.
+   ▶ = closed, ▼ = open. Dimmed when the toggle has no content yet. */
+
+body {
+	--nt-tri-size: 0.62em;
+	--nt-box-size: 1.375em;
+}
+
+/* Shared triangle shape */
+.nt-tri,
+.markdown-rendered li.nt-toggle-item > .list-collapse-indicator::before,
+.markdown-rendered li.nt-toggle-item > .nt-toggle-empty::before {
+	content: "";
+	display: block;
+	width: var(--nt-tri-size);
+	height: var(--nt-tri-size);
+	background-color: currentColor;
+	clip-path: polygon(18% 6%, 94% 50%, 18% 94%);
+	transition: transform 120ms ease;
+}
+
+/* ---------- Live Preview ---------- */
+.nt-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--nt-box-size);
+	height: var(--nt-box-size);
+	vertical-align: middle;
+	margin-top: -0.2em;
+	text-indent: 0;
+	border-radius: var(--radius-s);
+	color: var(--text-muted);
+	cursor: pointer;
+	user-select: none;
+}
+.nt-toggle:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+.nt-toggle.is-open .nt-tri {
+	transform: rotate(90deg);
+}
+.nt-toggle.is-empty {
+	opacity: 0.5;
+}
+/* Obsidian's own hover fold arrow is redundant on toggle lines. */
+.markdown-source-view.mod-cm6 .nt-toggle-line .cm-fold-indicator {
+	display: none;
+}
+
+/* ---------- Reading view ---------- */
+.markdown-rendered li.nt-toggle-item > .list-bullet {
+	display: none;
+}
+.markdown-rendered li.nt-toggle-item > .list-collapse-indicator,
+.markdown-rendered li.nt-toggle-item > .nt-toggle-empty {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--nt-box-size);
+	height: var(--nt-box-size);
+	margin-inline-start: calc(-1 * var(--nt-box-size) - 0.12em);
+	margin-top: 0.05em;
+	padding: 0;
+	opacity: 1;
+	visibility: visible;
+	border-radius: var(--radius-s);
+	color: var(--text-muted);
+}
+.markdown-rendered li.nt-toggle-item > .list-collapse-indicator {
+	cursor: pointer;
+}
+.markdown-rendered li.nt-toggle-item > .list-collapse-indicator:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+.markdown-rendered li.nt-toggle-item > .list-collapse-indicator svg {
+	display: none;
+}
+.markdown-rendered li.nt-toggle-item:not(.is-collapsed) > .list-collapse-indicator::before {
+	transform: rotate(90deg);
+}
+.markdown-rendered li.nt-toggle-item > .nt-toggle-empty {
+	opacity: 0.5;
+}
+
+/* No "…" marker after a closed toggle; the triangle already shows it's closed. */
+.markdown-source-view.mod-cm6 .nt-toggle-line .cm-foldPlaceholder {
+	display: none;
+}
